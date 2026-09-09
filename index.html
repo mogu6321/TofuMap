@@ -8,7 +8,6 @@
   <!-- leaflet読み込み -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
-  <script src="https://unpkg.com/leaflet-rotate/dist/leaflet-rotate-src.js"></script>
   <script src="./index.js"></script>
   <title>TofuMap</title>
 </head>
@@ -111,78 +110,11 @@
     var layer_control = L.control.layers(map_layers);
     layer_control.addTo(map)
     map.zoomControl.setPosition('bottomright');
-    map.rotateControl.setPosition('bottomright');
 
     //範囲の限定
     map.fitBounds(bounds);
 
-    // //////現在地
-    // const realBounds = {
-    //   north: 35.645200956102116,  // マップ北端
-    //   south: 35.64343669667765,  // マップ南端
-    //   west: 139.74600942171625,  // マップ西端
-    //   east: 139.74823821327945  // マップ東端
-    // };
-
-    // const mapBounds = {
-    //   north: 0,
-    //   south: -256,
-    //   west: 0,
-    //   east: 256
-    // };
-
-    // function gpsToMap(lat, lng) {
-    //   const x = (lng - realBounds.west)
-    //     / (realBounds.east - realBounds.west)
-    //     * 256;
-
-    //   const y = (lat - realBounds.north)
-    //     / (realBounds.south - realBounds.north)
-    //     * -256;
-
-    //   return [y, x];
-    // }
-
-    // var currentLocation = L.circleMarker([0, 0], {
-    //   radius: 8,
-    //   color: "#2196F3",
-    //   fillColor: "#2196F3",
-    //   fillOpacity: 1,
-    //   weight: 3
-    // });
-
-    // navigator.geolocation.watchPosition(
-
-    //   function (position) {
-
-    //     // 現在のGPS座標
-    //     const lat = position.coords.latitude;
-    //     const lng = position.coords.longitude;
-
-    //     // GPS → Leaflet座標
-    //     const mapPosition = gpsToMap(lat, lng);
-
-    //     // マーカーを移動
-    //     currentLocation
-    //       .setLatLng(mapPosition)
-    //       .addTo(map);
-
-    //   },
-    //   function (error) {
-    //     console.error(
-    //       "現在地を取得できませんでした:",
-    //       error.message
-    //     );
-    //   },
-    //   {
-    //     enableHighAccuracy: true,
-    //     maximumAge: 1000,
-    //     timeout: 10000
-    //   }
-    // );
-
   </script>
- 
   <!--マップオブジェクト読み込み-->
   <script src="./rooms/buildings_text.js"></script>
   <script src="./rooms/floor_1.js"></script>
