@@ -6,6 +6,10 @@ body {
 	width: 100%;
 }
 
+.map_wrapper{
+	position: relative;
+	height: 100dvh;
+}
 #map {
 	height: 100vh;
 }
