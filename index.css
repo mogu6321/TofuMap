@@ -2,7 +2,7 @@ html,
 body {
 	margin: 0;
 	padding: 0;
-	height: 100dvh;
+	height: 100vh;
 	width: 100%;
 }
 
@@ -11,7 +11,7 @@ body {
 	height: 100dvh;
 }
 #map {
-	height: 100vh;
+	height: 100dvh;
 }
 
 .building {
