@@ -39,23 +39,23 @@ body {
 }
 
 .search_button {
-    position: absolute;
-    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-    left: 10px;
-    z-index: 1000;
-    background: white;
-    padding: 4px 4px;
-    margin: 0;
-    border: 2px solid rgba(0, 0, 0, 0.2);
-    border-radius: 4px;
-    background-clip: padding-box;
-    width: 44px;
-    height: 44px;
-    transform: scale(2);
-    transform-origin: bottom left;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+	position: absolute;
+	bottom: 10px;
+	left: 10px;
+	z-index: 1000;
+	background: white;
+	padding: 4px 4px;
+	margin: 0;
+	border: 2px solid rgba(0, 0, 0, 0.2);
+	border-radius: 4px;
+	background-clip: padding-box;
+	width: 44px;
+	height: 44px;
+	transform: scale(2);
+	transform-origin: bottom left;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 }
 .notice{
 	padding: 10px;
