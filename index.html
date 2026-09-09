@@ -1,0 +1,200 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="./index.css" />
+
+  <!-- leaflet読み込み -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-rotate/dist/leaflet-rotate-src.js"></script>
+  <script src="./index.js"></script>
+  <title>TofuMap</title>
+</head>
+
+<body>
+  <div id="map-wrapper" style="position: relative;">
+    <div id="map"></div>
+    <button class="search_button" type="button" command="show-modal" commandfor="search_ui" title="部屋を検索">
+      <svg viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M291.129 83C361.648 83.0002 418.815 140.168 418.815 210.687C418.815 281.206 361.648 338.373 291.129 338.373C262.33 338.373 235.758 328.838 214.396 312.753C213.625 314.38 212.522 315.899 211.088 317.219L108.196 411.904C102.1 417.514 92.3354 417.389 86.3857 411.624C80.4362 405.86 80.5547 396.639 86.6504 391.029L189.543 296.344C190.863 295.129 192.354 294.183 193.942 293.505C174.924 271.209 163.442 242.289 163.442 210.687C163.442 140.167 220.61 83 291.129 83ZM291.129 113C237.178 113 193.442 156.736 193.442 210.687C193.442 264.637 237.178 308.373 291.129 308.373C345.079 308.373 388.815 264.637 388.815 210.687C388.815 156.736 345.079 113 291.129 113Z"
+          fill="#333333" />
+      </svg>
+    </button>
+  </div>
+
+  <dialog id="search_ui">
+    <div class="ui_bar">
+      <div class="ui_titles">
+        <p class="ui_title">部屋を検索</p>
+        <button commandfor="search_ui" tabindex="-1" command="close" class="close_button"><svg viewBox="0 0 305 305"
+            fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10.6066" y="282.843" width="385" height="15" rx="7.5" transform="rotate(-45 10.6066 282.843)"
+              fill="#D9D9D9" stroke="#333333" stroke-width="15" stroke-linejoin="round" />
+            <rect x="21.2134" y="10.6066" width="385" height="15" rx="7.5" transform="rotate(45 21.2134 10.6066)"
+              fill="#D9D9D9" stroke="#333333" stroke-width="15" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="buttons">
+        <button onclick="showList(0)" class="active">1号館</button>
+        <button onclick="showList(1)">2号館</button>
+        <button onclick="showList(2)">3号館</button>
+        <button onclick="showList(3)">4号館</button>
+      </div>
+    </div>
+    <div id="list" class="list">
+
+      <div class="content active">
+        <ul id="1gokan">
+        </ul>
+      </div>
+
+      <div class="content">
+        <ul id="2gokan">
+        </ul>
+      </div>
+
+      <div class="content">
+        <ul id="3gokan">
+        </ul>
+      </div>
+
+      <div class="content">
+        <ul id="4gokan">
+        </ul>
+      </div>
+
+    </div>
+  </dialog>
+
+  <script>
+    //マップ定義
+    var map = L.map("map", {
+      crs: L.CRS.Simple,
+      minZoom: 1,
+      maxZoom: 5,
+      wheelPxPerZoomLevel: 200,
+      rotate: true,
+      touchRotate: true,
+      rotateControl: { closeOnZeroBearing: false },
+    });
+
+    //左下
+    var southWest = map.unproject([0, 8192], map.getMaxZoom());
+    //右上
+    var northEast = map.unproject([8192, 0], map.getMaxZoom());
+    //8192x8192の範囲を指定
+    var bounds = new L.LatLngBounds(southWest, northEast);
+
+    map.setMaxBounds([[256,-256],[-512,512]]);
+    //マップファイルの読み込み
+    var floor_1 = L.layerGroup([L.tileLayer("./maps/floor_1/{z}/{x}.{y}.png", { noWrap: true, bounds: bounds })]);
+    var floor_2 = L.layerGroup([L.tileLayer("./maps/floor_2/{z}/{x}.{y}.png", { noWrap: true, bounds: bounds })]);
+    var floor_3 = L.layerGroup([L.tileLayer("./maps/floor_3/{z}/{x}.{y}.png", { noWrap: true, bounds: bounds })]);
+    var floor_4 = L.layerGroup([L.tileLayer("./maps/floor_4/{z}/{x}.{y}.png", { noWrap: true, bounds: bounds })]);
+    var floor_5 = L.layerGroup([L.tileLayer("./maps/floor_5/{z}/{x}.{y}.png", { noWrap: true, bounds: bounds })]);
+
+    //レイヤーの定義
+    var map_layers = {
+      "1階": floor_1,
+      "2階": floor_2,
+      "3階": floor_3,
+      "4階": floor_4,
+      "5階": floor_5,
+    };
+
+    //マップの表示
+    floor_1.addTo(map); //デフォは1階
+    var layer_control = L.control.layers(map_layers);
+    layer_control.addTo(map)
+    map.zoomControl.setPosition('bottomright');
+    map.rotateControl.setPosition('bottomright');
+
+    //範囲の限定
+    map.fitBounds(bounds);
+
+    // //////現在地
+    // const realBounds = {
+    //   north: 35.645200956102116,  // マップ北端
+    //   south: 35.64343669667765,  // マップ南端
+    //   west: 139.74600942171625,  // マップ西端
+    //   east: 139.74823821327945  // マップ東端
+    // };
+
+    // const mapBounds = {
+    //   north: 0,
+    //   south: -256,
+    //   west: 0,
+    //   east: 256
+    // };
+
+    // function gpsToMap(lat, lng) {
+    //   const x = (lng - realBounds.west)
+    //     / (realBounds.east - realBounds.west)
+    //     * 256;
+
+    //   const y = (lat - realBounds.north)
+    //     / (realBounds.south - realBounds.north)
+    //     * -256;
+
+    //   return [y, x];
+    // }
+
+    // var currentLocation = L.circleMarker([0, 0], {
+    //   radius: 8,
+    //   color: "#2196F3",
+    //   fillColor: "#2196F3",
+    //   fillOpacity: 1,
+    //   weight: 3
+    // });
+
+    // navigator.geolocation.watchPosition(
+
+    //   function (position) {
+
+    //     // 現在のGPS座標
+    //     const lat = position.coords.latitude;
+    //     const lng = position.coords.longitude;
+
+    //     // GPS → Leaflet座標
+    //     const mapPosition = gpsToMap(lat, lng);
+
+    //     // マーカーを移動
+    //     currentLocation
+    //       .setLatLng(mapPosition)
+    //       .addTo(map);
+
+    //   },
+    //   function (error) {
+    //     console.error(
+    //       "現在地を取得できませんでした:",
+    //       error.message
+    //     );
+    //   },
+    //   {
+    //     enableHighAccuracy: true,
+    //     maximumAge: 1000,
+    //     timeout: 10000
+    //   }
+    // );
+
+  </script>
+ 
+  <!--マップオブジェクト読み込み-->
+  <script src="./rooms/buildings_text.js"></script>
+  <script src="./rooms/floor_1.js"></script>
+  <script src="./rooms/floor_2.js"></script>
+  <script src="./rooms/floor_3.js"></script>
+  <script src="./rooms/floor_4.js"></script>
+  <script src="./rooms/floor_5.js"></script>
+  <script src="./rooms/search.js"></script>
+  <script src="./rooms/each_rooms.js"></script>
+  <script src="./rooms/floors.js"></script>
+
+</body>
+
+
+</html>
