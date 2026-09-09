@@ -4,7 +4,7 @@ var select = L.rectangle(
 		[0, 0],
 		[-256, 256],
 	],
-	{ color: "#ffffff00", fillOpacity: 0 },
+	{ color: "#ffffff", fillOpacity: 0 },
 );//ほかの部屋の操作を禁じる
 
 //検索モードをやめる
