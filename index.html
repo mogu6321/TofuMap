@@ -70,17 +70,15 @@
                 wheelPxPerZoomLevel: 200
             });
 
-            //左下
-            var southWest = map.unproject([0, 8192], map.getMaxZoom());
-            //右上
-            var northEast = map.unproject([8192, 0], map.getMaxZoom());
-            //8192x8192の範囲を指定
-            var bounds = new L.LatLngBounds(southWest, northEast);
-
+            //表示範囲
             map.setMaxBounds([
-                [256, -256],
-                [-512, 512],
+                map.unproject([-8192, -8192], 5),
+                map.unproject([16384, 16384], 5),
             ]);
+            
+            //8192x8192の範囲を指定
+            var bounds = L.latLngBounds(map.unproject([0, 0], 5), map.unproject([8192, 8192], 5));
+
             //マップファイルの読み込み
             var floor_1 = L.layerGroup([L.tileLayer("./maps/floor_1/{z}/{x}.{y}.png", { noWrap: true, bounds: bounds })]);
             var floor_2 = L.layerGroup([L.tileLayer("./maps/floor_2/{z}/{x}.{y}.png", { noWrap: true, bounds: bounds })]);

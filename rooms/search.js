@@ -36,7 +36,7 @@ function showRoom(room, floor) {
 		map.addLayer(map_layers[floor]);
 	}
 	
-	//一時的に追加
+	//部屋割りを追加
 	map_layers[floor].addLayer(floor_layers[floor]);
 
 	//操作を制限
